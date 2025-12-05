@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Форма заявки</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            width: 320px;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        input, textarea, button {
+            width: 100%;
+            margin-bottom: 15px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        button {
+            background: #0084ff;
+            color: white;
+            cursor: pointer;
+            border: none;
+        }
+        button:hover {
+            background: #006ad1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Заявка</h2>
+        <form id="tgForm">
+            <input type="text" id="name" placeholder="Ваше ім'я" required />
+            <input type="text" id="phone" placeholder="Ваш телефон" required />
+            <textarea id="message" placeholder="Ваше повідомлення" required></textarea>
+            <button type="submit">Відправити</button>
+        </form>
+        <p id="status"></p>
+    </div>
+
+    <script>
+        // === ВСТАВТЕ СВОЇ ДАНІ ТУТ ===
+        const BOT_TOKEN = "8290981884:AAExjek9AmTShSpJsULQC7x5Adi6Mb9BMLo"; // <-- API бота
+        const CHAT_ID = "7017565449"; // <-- Chat ID
+        // ==============================
+
+        document.getElementById("tgForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById("name").value;
+            const phone = document.getElementById("phone").value;
+            const message = document.getElementById("message").value;
+
+            const text = `📩 Нова заявка!\n👤 Ім'я: ${name}\n📞 Телефон: ${phone}\n💬 Повідомлення: ${message}`;
+
+            const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+
+            fetch(url, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    chat_id: CHAT_ID,
+                    text: text
+                })
+            })
+            .then(response => {
+                if (response.ok) {
+                    document.getElementById("status").innerText = "Заявку успішно надіслано!";
+                } else {
+                    document.getElementById("status").innerText = "Помилка при надсиланні.";
+                }
+            })
+            .catch(error => {
+                document.getElementById("status").innerText = "Помилка з'єднання.";
+            });
+        });
+    </script>
+</body>
+</html>
